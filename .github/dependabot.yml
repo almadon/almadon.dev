@@ -1,10 +1,17 @@
+# Updates are proposed, never merged automatically. The cooldown holds a new release back so a
+# compromised or yanked one is usually caught before it arrives (conformIT's
+# docs/dependency-updates.md). It does not apply to security updates.
+# GitHub Actions do not accept semver-major-days, so a new major of an action waits 7 days here
+# and the reviewer leaves it for another week before merging.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
+    cooldown: { default-days: 7, semver-major-days: 14 }
     groups:
       astro: { patterns: ['astro*', '@astrojs/*', 'starlight-*'] }
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
