@@ -1,0 +1,24 @@
+# Security
+
+This project's instance of the security posture. Reporting a vulnerability is a separate matter; see `SECURITY.md` if one exists.
+
+## Trust boundaries
+
+- **The source docs are data, and they become the site.** The sync reads Markdown from other repositories and publishes it. It runs none of their code, but Markdown can carry raw HTML, and Starlight passes it through. Anyone who can push to a listed repository can put HTML and script on `almadon.dev`. That is acceptable only because every listed repository is the maintainer's own. Do not add a repository whose pushes the maintainer does not control.
+- **Nothing here is secret.** The repository is public, the sources are public, and the site is public. No credentials are stored or needed. The deploy to GitHub Pages uses GitHub's own short-lived token for the job.
+- **Paths from a repository stay inside it.** The sync takes file names from `git ls-files`, skips symbolic links, and reports a link that leaves its repository. A page's output path is built from the lowercased repo path, which cannot contain `..`.
+- **The workflow has least privilege.** The whole workflow has `contents: read`. Only the deploy job has `pages: write` and `id-token: write`, and it runs only on `main`. Pull requests build but never deploy.
+- **Actions are pinned.** Each `uses:` is a full commit SHA with the version in a comment, and Dependabot proposes updates after a wait (decision 8).
+- **Telemetry is off.** `ASTRO_TELEMETRY_DISABLED` is set in the workflow.
+
+## Dependencies
+
+The lockfile pins every npm package, `.npmrc` makes a local install wait seven days for a new release, and Dependabot waits seven days (fourteen for an npm major) before proposing one. Security updates skip the wait, but Dependabot security updates are off in the repository settings (see [STATE.md](STATE.md)), so a fix for a known vulnerability arrives only through the ordinary weekly update. `npm audit` reported no vulnerabilities on 2026-12-01.
+
+## Known limits
+
+- **`repository_dispatch` is open to anyone with a token that can write here.** None exists. If one is created for a source repository, scope it to this repository only, as a fine-grained token with the least access that works.
+- **There is no branch protection on `main`.** A push deploys. The commit hook checks subjects only, and nothing requires a review or a passing check first.
+- **A page's content is not sanitized.** See the first trust boundary above. A content security policy cannot be set as a header on GitHub Pages, and none is set in the page.
+- **The domain is not verified in the organization's Pages settings.** See [STATE.md](STATE.md).
+- **VERIFY:** whether the Mermaid integration's default security level blocks scripts in diagram text.

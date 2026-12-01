@@ -1,0 +1,37 @@
+# State
+
+What is true right now, including what does not work. This file has an expiry: delete it when it stops being edited, rather than let it become a misleading history. Last reviewed 2026-12-01.
+
+## Works
+
+- The site is live at [almadon.dev](https://almadon.dev) over HTTPS, with HTTPS enforced. It publishes 122 pages from four projects: Consigliere (with its fleet template nested inside it), Novak and conformIT.
+- A push to `main` and a manual run of the **Deploy** workflow both deploy. Both were run on 2026-12-01 and succeeded.
+- A broken internal link or `#anchor` fails the build; this was tried on purpose with a broken anchor. A missing link target in a source doc fails the sync, which the tests cover but nothing has tried against a real source repo.
+- Every piece of text in the source docs appears on the rendered pages (a scripted comparison on 2026-12-01 found none missing), and the diagrams draw in light and dark mode.
+- `--local` previews a checkout on disk, including uncommitted edits.
+- The `home` key makes a project's overview replace its README, and falls back to the README while the repo has no such file. Both states were built.
+
+## Known gaps
+
+- **No scheduled rebuild has been seen to run.** The workflow has a six-hour schedule, but the run list on 2026-12-01 showed only pushes and one manual run. Until one appears, treat a manual run as the way to bring in changes from the source repos. The cause is not known.
+- **The domain is not verified in the organization's Pages settings.** The `TXT` record was not in DNS when last checked. The repository holds the custom domain, but verification is what stops someone else claiming it if Pages is ever turned off here.
+- **No branch protection or rulesets on `main`.** Nothing requires a pull request or a passing check before a change is deployed.
+- **Security features are mostly off.** Vulnerability alerts are on. Dependabot security updates, secret scanning and push protection are off.
+- **Pull request 1 is open** (`actions/setup-node` 6 to 7, a major version). It waits out the two-week hold from decision 8.
+- **No audit workflow, and not all of conformIT's workflow templates.** The audit workflow needs a private reporting repository and a token. CodeQL, zizmor and dependency review from `templates/.github/workflows/` are not adopted.
+- **Two audit tools did not run locally.** `semgrep` and `osv-scanner` were not on the PATH when the audit was run, so its static analysis and known-vulnerability checks did not run. `npm audit` reported none.
+- **No source repository asks for a rebuild.** The `repository_dispatch` trigger exists, but nothing sends it.
+- **Accessibility is untested.** The site follows Starlight's defaults, which have not been assessed against conformIT's floor.
+
+## Unverified
+
+- Whether Mermaid diagrams draw correctly in Firefox and Safari. They were checked in the Claude app's built-in browser only.
+- Whether the Mermaid integration's security level blocks scripts in diagram text. The diagram files are written here, so this matters only if a source repo ever supplies one. **VERIFY**
+- The layout on a phone was looked at for one page.
+- Whether `npm ci` ignores `min-release-age`, as conformIT's notes report. **VERIFY**
+
+## What earlier notes got wrong
+
+- The first drafts of the Mermaid diagrams misdrew two of the three: Novak's console appeared to make tool calls, and Consigliere's platform layer lost the names of its services. They were found by looking at screenshots and corrected before the first push.
+- The first Dependabot settings had no cooldown, although conformIT asks for one. Corrected the same day (decision 8).
+- The README said the six-hour schedule keeps the site current. It has not been shown to, and the README now says so.

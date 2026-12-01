@@ -1,10 +1,27 @@
 # almadon.dev
 
-Documentation for almadon projects, built with [Astro](https://docs.astro.build) and
-[Starlight](https://starlight.astro.build). The docs stay in each project's own repo. This
-repo decides which files to publish and how to arrange them.
+**The documentation site for almadon projects: pages synced from each project's own repository, built with Astro and Starlight.**
 
-## Run it
+> **Status: in testing.** The site is live at [almadon.dev](https://almadon.dev). The sync has only run against the projects in `projects.toml`, and no scheduled rebuild has been seen to run yet (see [docs/STATE.md](docs/STATE.md)).
+> This project comes with no warranty or guarantee of fitness for any purpose. Use it at your own risk.
+>
+> **LLM use.** Built and maintained with AI assistance (Claude Code). Design decisions and reviews are by a human; generated code is reviewed before it is merged. See [AGENTS.md](AGENTS.md).
+
+<p align="center">
+  <img src="docs/images/overview.svg" alt="Four layers: project repositories and the project list feed a sync step that fetches and converts their Markdown, Starlight builds the pages and checks every link, and GitHub Pages publishes the result at almadon.dev." width="860">
+</p>
+
+## What it does
+
+A script reads `projects.toml`, fetches each listed repository from GitHub, and turns its Markdown files into Starlight pages: titles come from the first heading, links between files become site links, and GitHub's `> [!WARNING]` blocks become asides. Starlight then builds the site, and a link checker fails the build on a broken link or `#anchor`. The docs themselves stay in their own repos and are never copied by hand.
+
+## Use cases
+
+**Reach for it when** you have several repositories whose docs are plain Markdown that already reads well on GitHub, and you want one searchable site with a sidebar per project and an edit link back to each source file.
+
+**Look elsewhere when** the docs need features the sync does not understand (MDX components in the source, versioned releases, several languages), or when one repository holds everything and Starlight alone is enough.
+
+## Getting started
 
 Needs Node 22.23.4 or later (CI uses the version in `.nvmrc`).
 
@@ -13,80 +30,55 @@ npm install
 npm run dev       # sync from GitHub, then serve with live reload
 npm run build     # sync, build into dist/, and check every internal link
 npm run preview   # serve dist/
-npm test          # tests for the Markdown conversion
 ```
 
-To preview doc edits before pushing them, point a project at a checkout on disk. This
-includes uncommitted changes:
+In a new clone, turn on the commit check once with `git config core.hooksPath .githooks`.
+
+## Usage
+
+To preview doc edits before pushing them, point a project at a checkout on disk. This includes uncommitted changes:
 
 ```bash
 npm run sync -- --local consigliere=../consigliere/consigliere
-```
-
-```bash
 npx astro dev
 ```
 
-Use `npx astro dev` here, because `npm run dev` syncs from GitHub again first. The sync does
-not watch your checkout, so run it again after each edit.
+Run `npx astro dev` here, because `npm run dev` syncs from GitHub again first. The sync does not watch your checkout, so run it again after each edit.
 
-## How it fits together
+To add a project, add a `[[project]]` block to `projects.toml` and a card to `src/content/docs/index.mdx`. The repository must be public. [Adding a project](docs/projects.md) goes through each key.
 
-```
-projects.toml  ─┐
-repo Markdown  ─┼─ scripts/sync-docs.mjs ─> src/content/docs/<project>/ ─> Starlight ─> dist/
-diagrams/*.mmd ─┘                           src/generated/topics.json (sidebar)
-```
+## Configuration
 
-| Path | What it is |
+Everything about what is published lives in `projects.toml`; the comments at its top explain each key. The site's own settings (title, plugins, theme) are in `astro.config.mjs`. Nothing here is secret, and nothing needs an environment variable.
+
+## How it works
+
+The sync writes generated pages into `src/content/docs/<project>/`, copies the images they use into `public/_repo/`, and writes the sidebar to `src/generated/topics.json`, all gitignored. Where a source repo draws a diagram as SVG, the site shows a Mermaid copy kept in `diagrams/`, so it follows the light and dark toggle. [Architecture](docs/architecture.md) has the details and the reasons behind them.
+
+## Documentation
+
+| Read | For |
 |---|---|
-| `projects.toml` | Which repos and files are published, and the sidebar. **Start here.** |
-| `scripts/sync-docs.mjs` | Fetches repos, writes pages and the sidebar |
-| `scripts/lib/transform.mjs` | Converts one GitHub Markdown file into a Starlight page |
-| `diagrams/` | Mermaid versions of SVG diagrams in the source repos |
-| `src/content/docs/index.mdx` | The home page, the only page written here |
-| `astro.config.mjs` | Starlight and its plugins |
+| [Where this got to](docs/STATE.md) | What works, what does not, and what is unverified |
+| [Architecture](docs/architecture.md) | How the pieces fit, and what would justify replacing one |
+| [Adding a project](docs/projects.md) | The keys in `projects.toml` |
+| [Deploying](docs/deploying.md) | GitHub Pages, the domain and the workflow |
+| [Decisions](docs/decisions.md) | Every significant choice, with its cost |
+| [Security](docs/security.md) | What the site trusts and what it exposes |
+| [Credits](docs/credits.md) | What it is built from, and the licences |
+| [Commit style](docs/commit-style.md) | The scopes used in commit subjects |
+| [Changelog](CHANGELOG.md) | What changed and why |
 
-Everything else under `src/content/docs/` is generated and gitignored. Do not edit it.
+## Development
 
-The sync changes only what has to change:
+```bash
+npm test                                       # the Markdown conversion
+npm run build                                  # also checks every internal link
+bash ../conformIT/scripts/conform.sh audit .   # the conformIT self-audit
+```
 
-- The first `# Heading` becomes the page title.
-- Links between published files become site links. Links to code, folders and other
-  unpublished files point to GitHub. Images are copied into the site.
-- `> [!WARNING]` and the other GitHub alerts become Starlight asides.
-- A project's `home` page, if set, stands at its root in place of the README.
-- Each page gets an **Edit page** link to its source file and the date of its last commit.
+The conversion is in `scripts/lib/transform.mjs` and has no disk or network access, so a test needs no setup. Changes follow the [conformIT](https://github.com/almadon/conformIT) engineering standard; conventions for people and agents are in [AGENTS.md](AGENTS.md).
 
-A link in a source doc that points nowhere stops the sync. A bad `#anchor` stops the build.
-Either way the live site stays as it was.
+## License
 
-## Add a project
-
-Add a `[[project]]` block to `projects.toml` (the comments at the top explain each key), then
-add a card to `src/content/docs/index.mdx`. The repo must be public.
-
-## Diagrams
-
-The source repos keep their hand-written SVGs. The site swaps in a Mermaid copy that follows
-its light/dark toggle. When an original changes, the sync prints a warning with the new
-checksum. Update the `.mmd` file, then the `sha256` in `projects.toml`.
-
-## Deploying to GitHub Pages
-
-`.github/workflows/deploy.yml` builds on pull requests, and builds and deploys on pushes to
-`main`, every six hours, and on request. First-time setup:
-
-1. Create the GitHub repo and push `main`.
-2. In **Settings > Pages**, set the source to **GitHub Actions** and the custom domain to
-   `almadon.dev`.
-3. Verify the domain in the organization's Pages settings, so nobody else can claim it.
-4. At your DNS provider, replace the current `A` records for `almadon.dev` with the ones in
-   [GitHub's custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
-   `.dev` only works over HTTPS, so turn on **Enforce HTTPS** once GitHub has issued the
-   certificate.
-
-GitHub turns off scheduled workflows in a public repo after 60 days without activity. For
-updates as soon as docs change, a source repo can send a `repository_dispatch` event of type
-`docs-updated` to this repo. That needs a token with write access to this repo, stored as a
-secret in the source repo.
+[MIT](LICENSE)
