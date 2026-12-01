@@ -60,6 +60,7 @@ function checkout(project) {
 
 // First pass: find every file and its route, so links can cross projects.
 const published = new Map();
+const homes = new Map();
 const sources = projects.map((project) => {
 	const dir = checkout(project);
 	const files = git(dir, 'ls-files', '-z', '--cached', '--others', '--exclude-standard')
@@ -67,10 +68,15 @@ const sources = projects.map((project) => {
 		// Symlinks are skipped so a repo cannot publish a file from outside itself.
 		.filter((f) => f && existsSync(join(dir, f)) && lstatSync(join(dir, f)).isFile());
 	const matches = (globs, file) => globs.some((g) => posix.matchesGlob(file, g));
+	// `home` takes the README's place at the project's root. Until the repo has that file,
+	// the README stays, so this site and the repo can change in either order.
+	const home = project.home && files.includes(project.home) ? project.home : 'README.md';
 	const docs = files
 		.filter((f) => matches(project.include, f) && !matches(project.exclude ?? [], f))
+		.filter((f) => f !== 'README.md' || home === 'README.md')
 		.sort();
-	const routes = new Map(docs.map((f) => [f, routeFor(project.slug, f)]));
+	const routes = new Map(docs.map((f) => [f, f === home ? project.slug : routeFor(project.slug, f)]));
+	homes.set(project.slug, home);
 	published.set(project.repo.toLowerCase(), routes);
 
 	const folders = new Set();
@@ -138,7 +144,10 @@ for (const { project, dir, docs, routes, kindOf } of sources) {
 			'---',
 		].join('\n');
 
-		const out = join(contentDir, outputPathFor(project.slug, file));
+		const out = join(
+			contentDir,
+			file === homes.get(project.slug) ? `${project.slug}/index.md` : outputPathFor(project.slug, file),
+		);
 		if (existsSync(out)) {
 			problems.push(`${project.repo}/${file}: another file already produces the page ${routes.get(file)}`);
 			continue;
@@ -152,7 +161,8 @@ for (const { project, dir, docs, routes, kindOf } of sources) {
 function sidebarFor(project) {
 	const remaining = new Map(pages.get(project.slug));
 	const take = (entry) => {
-		const { path, label } = typeof entry === 'string' ? { path: entry } : entry;
+		let { path, label } = typeof entry === 'string' ? { path: entry } : entry;
+		if (path === '@home') path = homes.get(project.slug);
 		const found = [...remaining.keys()].filter((file) => posix.matchesGlob(file, path));
 		if (found.length === 0 && !path.includes('*') && !pages.get(project.slug).has(path)) {
 			console.warn(`warning: ${project.slug}: nav lists ${path}, which is not published`);

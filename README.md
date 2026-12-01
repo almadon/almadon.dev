@@ -55,6 +55,7 @@ The sync changes only what has to change:
 - Links between published files become site links. Links to code, folders and other
   unpublished files point to GitHub. Images are copied into the site.
 - `> [!WARNING]` and the other GitHub alerts become Starlight asides.
+- A project's `home` page, if set, stands at its root in place of the README.
 - Each page gets an **Edit page** link to its source file and the date of its last commit.
 
 A link in a source doc that points nowhere stops the sync. A bad `#anchor` stops the build.

@@ -4,6 +4,9 @@
 # slug     URL path. May be nested ("consigliere/fleet-repo").
 # parent   Show this project as a group inside another project's sidebar.
 # icon     A Starlight icon name, for the topic switcher at the top of the sidebar.
+# home     The page at the project's root, in place of README.md (which is then not published).
+#          Falls back to README.md while the repo has no such file. In nav, "@home" means
+#          whichever of the two is in use.
 # include  Globs of Markdown files to publish. "*" stays within one folder, "**" crosses folders.
 # exclude  Globs removed from `include`.
 # nav      Sidebar groups, in order. Each page is a path or a glob. Labels come from the
@@ -15,16 +18,13 @@
 #          follows the site's light/dark toggle. sha256 is the start of the SVG's checksum;
 #          the sync warns when the original changes.
 #
-# To stop publishing a README, add it to `exclude` and remove it from `nav`. Each project
-# needs a page at its root, so replace it with another page or a hand-written
-# src/content/docs/<slug>/index.md.
-
 [[project]]
 slug = "consigliere"
 label = "Consigliere"
 icon = "random"
 repo = "almadon/Consigliere"
 ref = "main"
+home = "docs/overview.md"
 include = [
   "README.md", "VISION.md", "CHANGELOG.md",
   "docs/*.md", "cli/README.md", "console/README.md",
@@ -32,12 +32,12 @@ include = [
 ]
 exclude = ["**/vendor/**"]
 nav = [
-  { pages = [{ path = "README.md", label = "Overview" }] },
+  { pages = [{ path = "@home", label = "Overview" }] },
   { label = "Concepts", pages = [
     "docs/architecture.md", "docs/ownership.md", "docs/security.md", "docs/platforms.md",
   ] },
   { label = "Guides", pages = [
-    "docs/proxmox-host.md", "docs/windows-host.md", "docs/coordination-server.md",
+    "docs/getting-started.md", "docs/proxmox-host.md", "docs/windows-host.md", "docs/coordination-server.md",
     "hosts/bootstrap/alpine/README.md", "hosts/bootstrap/unraid/README.md",
   ] },
   { label = "Reference", pages = [
@@ -47,7 +47,9 @@ nav = [
     { path = "console/README.md", label = "Console" },
     { path = "hosts/platforms/README.md", label = "Platform profiles" },
   ] },
-  { label = "Roles", collapsed = true, pages = ["hosts/roles/*/README.md"] },
+  { label = "Roles", collapsed = true, pages = [
+    { path = "docs/roles.md", label = "Role library" }, "hosts/roles/*/README.md",
+  ] },
   { label = "Windows roles", collapsed = true, pages = ["windows/roles/*/README.md"] },
   { label = "Stacks", collapsed = true, pages = [
     { path = "stacks/README.md", label = "About stacks" }, "stacks/*/README.md",
