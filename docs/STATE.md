@@ -19,7 +19,7 @@ What is true right now, including what does not work. This file has an expiry: d
 - **Security features are mostly off.** Vulnerability alerts are on. Dependabot security updates, secret scanning and push protection are off.
 - **Pull request 1 is open** (`actions/setup-node` 6 to 7, a major version). It waits out the two-week hold from decision 8.
 - **No audit workflow, and not all of conformIT's workflow templates.** The audit workflow needs a private reporting repository and a token. CodeQL, zizmor and dependency review from `templates/.github/workflows/` are not adopted.
-- **Two audit tools did not run locally.** `semgrep` and `osv-scanner` were not on the PATH when the audit was run, so its static analysis and known-vulnerability checks did not run. `npm audit` reported none.
+- **Three audit tools did not run locally.** `semgrep`, `osv-scanner` and `zizmor` were not on the PATH when the audit was run, so its static analysis, known-vulnerability and workflow-security checks did not run. `npm audit` reported no vulnerabilities. The audit's result on 2026-12-01 was 25 passes, 4 warnings (these three and the `setup-node` major) and no failures.
 - **No source repository asks for a rebuild.** The `repository_dispatch` trigger exists, but nothing sends it.
 - **Accessibility is untested.** The site follows Starlight's defaults, which have not been assessed against conformIT's floor.
 
