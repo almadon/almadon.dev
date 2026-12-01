@@ -13,10 +13,11 @@ This project's instance of the security posture. Reporting a vulnerability is a 
 
 ## Dependencies
 
-The lockfile pins every npm package, `.npmrc` makes a local install wait seven days for a new release, and Dependabot waits seven days (fourteen for an npm major) before proposing one. Security updates skip the wait, but Dependabot security updates are off in the repository settings (see [STATE.md](STATE.md)), so a fix for a known vulnerability arrives only through the ordinary weekly update. `npm audit` reported no vulnerabilities on 2026-12-01.
+The lockfile pins every npm package, `.npmrc` makes a local install wait seven days for a new release, and Dependabot waits seven days (fourteen for an npm major) before proposing one. Security updates skip the wait. Dependabot security updates are on in the repository settings, so a fix for a known vulnerability should arrive as a pull request without waiting for the weekly update. That has not happened yet, so it is untested here. `npm audit` reported no vulnerabilities on 2026-12-01.
 
 ## Known limits
 
+- **Secret scanning and push protection are on**, as of 2026-12-01. They are a backstop, since nothing here holds a secret. GitHub's non-provider pattern scanning and validity checks are off.
 - **`repository_dispatch` is open to anyone with a token that can write here.** None exists. If one is created for a source repository, scope it to this repository only, as a fine-grained token with the least access that works.
 - **There is no branch protection on `main`.** A push deploys. The commit hook checks subjects only, and nothing requires a review or a passing check first.
 - **A page's content is not sanitized.** See the first trust boundary above. A content security policy cannot be set as a header on GitHub Pages, and none is set in the page.
