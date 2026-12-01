@@ -1,0 +1,144 @@
+# What gets published on almadon.dev. The docs live in their own repos; this file only
+# says which of their files to include and how to arrange them.
+#
+# slug     URL path. May be nested ("consigliere/fleet-repo").
+# parent   Show this project as a group inside another project's sidebar.
+# icon     A Starlight icon name, for the topic switcher at the top of the sidebar.
+# include  Globs of Markdown files to publish. "*" stays within one folder, "**" crosses folders.
+# exclude  Globs removed from `include`.
+# nav      Sidebar groups, in order. Each page is a path or a glob. Labels come from the
+#          file's first heading; use { path = "...", label = "..." } to override one.
+#          A group without a label puts its pages at the top level. A file that is
+#          included but not listed lands in "More", so a new doc is never silently missing.
+#
+# diagrams Show a Mermaid version (kept in diagrams/) in place of an SVG from the repo, so it
+#          follows the site's light/dark toggle. sha256 is the start of the SVG's checksum;
+#          the sync warns when the original changes.
+#
+# To stop publishing a README, add it to `exclude` and remove it from `nav`. Each project
+# needs a page at its root, so replace it with another page or a hand-written
+# src/content/docs/<slug>/index.md.
+
+[[project]]
+slug = "consigliere"
+label = "Consigliere"
+icon = "random"
+repo = "almadon/Consigliere"
+ref = "main"
+include = [
+  "README.md", "VISION.md", "CHANGELOG.md",
+  "docs/*.md", "cli/README.md", "console/README.md",
+  "hosts/**/README.md", "windows/**/README.md", "stacks/*/README.md", "stacks/README.md",
+]
+exclude = ["**/vendor/**"]
+nav = [
+  { pages = [{ path = "README.md", label = "Overview" }] },
+  { label = "Concepts", pages = [
+    "docs/architecture.md", "docs/ownership.md", "docs/security.md", "docs/platforms.md",
+  ] },
+  { label = "Guides", pages = [
+    "docs/proxmox-host.md", "docs/windows-host.md", "docs/coordination-server.md",
+    "hosts/bootstrap/alpine/README.md", "hosts/bootstrap/unraid/README.md",
+  ] },
+  { label = "Reference", pages = [
+    "docs/cli-reference.md",
+    { path = "cli/README.md", label = "sigcli" },
+    { path = "docs/sigcli.md", label = "sigcli design" },
+    { path = "console/README.md", label = "Console" },
+    { path = "hosts/platforms/README.md", label = "Platform profiles" },
+  ] },
+  { label = "Roles", collapsed = true, pages = ["hosts/roles/*/README.md"] },
+  { label = "Windows roles", collapsed = true, pages = ["windows/roles/*/README.md"] },
+  { label = "Stacks", collapsed = true, pages = [
+    { path = "stacks/README.md", label = "About stacks" }, "stacks/*/README.md",
+  ] },
+  { label = "Project", collapsed = true, pages = [
+    "VISION.md", "docs/decisions.md", "docs/STATE.md", "CHANGELOG.md", "docs/credits.md",
+    { path = "docs/README.md", label = "Docs index" },
+  ] },
+]
+
+[project.diagrams]
+"docs/images/layers.svg" = { mermaid = "diagrams/consigliere-layers.mmd", sha256 = "60dc1d033729" }
+
+[[project]]
+slug = "consigliere/fleet-repo"
+parent = "consigliere"
+label = "Your fleet repo"
+repo = "almadon/consigliere-fleet-template"
+ref = "main"
+include = [
+  "README.md", "CHANGELOG.md", "config/apps.md", "config/tags/README.md",
+  "docs/*.md", "runbooks/*.md",
+]
+nav = [
+  { pages = [{ path = "README.md", label = "The template" }] },
+  { label = "Runbooks", collapsed = true, pages = [
+    { path = "runbooks/README.md", label = "About runbooks" },
+    "runbooks/adding-a-node.md", "runbooks/publish-a-service.md", "runbooks/*.md",
+  ] },
+  { label = "Fleet repo reference", collapsed = true, pages = [
+    "docs/architecture.md", "docs/ownership.md", "docs/security.md",
+    "config/tags/README.md", { path = "config/apps.md", label = "Apps" },
+  ] },
+  { label = "Fleet repo project", collapsed = true, pages = [
+    "docs/decisions.md", "docs/STATE.md", "CHANGELOG.md", "docs/credits.md",
+    { path = "docs/README.md", label = "Docs index" },
+  ] },
+]
+
+[project.diagrams]
+"docs/images/two-repos.svg" = { mermaid = "diagrams/consigliere-two-repos.mmd", sha256 = "eb46c90524ff" }
+
+[[project]]
+slug = "novak"
+label = "Novak"
+icon = "comment-alt"
+repo = "almadon/novak"
+ref = "main"
+include = ["README.md", "docs/*.md", "console/README.md", "console/DESIGN.md"]
+nav = [
+  { pages = [{ path = "README.md", label = "Overview" }] },
+  { label = "Setup", pages = [
+    "docs/deploy-checklist.md", "docs/memory-setup.md", "docs/macos.md",
+    "docs/headless-operation.md", "docs/proxy.md", "docs/home-assistant.md",
+    "docs/wakeword.md", "docs/ollama-settings.md", "docs/omlx-settings.md",
+  ] },
+  { label = "Concepts", pages = [
+    "docs/architecture.md", "docs/what-sets-novak-apart.md", "docs/how-memory-works.md",
+    "docs/security.md", "docs/identity.md", "docs/gateway.md", "docs/engines.md", "docs/ingest.md",
+  ] },
+  { label = "Reference", pages = [
+    "docs/cli.md", "docs/pi.md",
+    { path = "console/README.md", label = "Konzol console" },
+    { path = "console/DESIGN.md", label = "Design system" },
+  ] },
+  { label = "Project", collapsed = true, pages = [
+    "docs/decisions.md", "docs/STATE.md", "docs/credits.md", "docs/commit-style.md",
+    "docs/conformit-audit.md", "docs/agent-capability-decision-tree.md",
+    { path = "docs/README.md", label = "Docs index" },
+  ] },
+]
+
+[project.diagrams]
+"docs/images/architecture.svg" = { mermaid = "diagrams/novak-architecture.mmd", sha256 = "7de448800658" }
+
+[[project]]
+slug = "conformit"
+label = "conformIT"
+icon = "approve-check"
+repo = "almadon/conformIT"
+ref = "main"
+include = ["README.md", "docs/*.md"]
+nav = [
+  { pages = [{ path = "README.md", label = "Overview" }] },
+  { label = "Standard", pages = [
+    "docs/rules-of-engagement.md", "docs/design-principles.md", "docs/documentation-standard.md",
+    "docs/writing-style.md", "docs/ui-copy.md", "docs/visual-style.md", "docs/accessibility.md",
+    "docs/security-posture.md", "docs/licensing-and-provenance.md", "docs/commit-and-history.md",
+  ] },
+  { label = "Project", collapsed = true, pages = [
+    "docs/decisions.md", "docs/STATE.md", "docs/credits.md",
+    { path = "docs/README.md", label = "Docs index" },
+  ] },
+]

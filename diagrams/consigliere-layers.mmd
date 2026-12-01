@@ -1,0 +1,25 @@
+flowchart TB
+  accTitle: The six layers of Consigliere
+  accDescr: Six layers from git at the top to applications at the bottom. Every layer talks over the Tailscale network, and Cmdr, Grafana and exposure watch check what is actually true.
+
+  subgraph tailnet["Tailscale: every layer talks over the tailnet, SSH is closed to the world"]
+    direction TB
+    L1["<b>1 · Declare</b><br/>Git is the source of truth, nothing is applied by hand<br/>framework repo (public) · fleet repo (private) · sops + age secrets, one key per host"]:::blue
+    L2["<b>2 · Reconcile</b><br/>every host pulls and applies its own config on a timer<br/>sync both repos → check (changes nothing) → apply (skipped when nothing is new)"]:::green
+    L3["<b>3 · Configure</b><br/>tags in the host table pick the roles<br/>host table → tag manifests → idempotent Ansible roles"]:::purple
+    L4["<b>4 · Host</b><br/>baseline: users, SSH, sysctl, updates · firewall: ufw, tailnet-first<br/>Docker engine · Tailscale · sops · timers"]:::amber
+    L5["<b>5 · Platform services</b><br/>Edge: Traefik, Cert Warden<br/>Observe: otel, Loki, Victoria, Grafana<br/>Protect: Arkeep, restic, Wazuh<br/>Console: Cmdr, Muximux, Homarr<br/>Data: Garage S3, data disks<br/>Notify: Apprise, run reports"]:::teal
+    L6["<b>6 · Applications</b><br/>Compose stacks, owned by Arcane and not by Ansible<br/>your apps on any host · scheduled apt and Compose updates"]:::red
+    L1 --> L2 --> L3 --> L4 --> L5 --> L6
+  end
+
+  drift["<b>Drift check</b><br/>Cmdr · Grafana · exposure watch"]:::green
+  tailnet -. checked against what is actually true .- drift
+
+  classDef blue fill:#2f6fdb26,stroke:#2f6fdb
+  classDef green fill:#1f8a4c26,stroke:#1f8a4c
+  classDef purple fill:#7a45c926,stroke:#7a45c9
+  classDef amber fill:#c2741026,stroke:#c27410
+  classDef teal fill:#16808f26,stroke:#16808f
+  classDef red fill:#c8374f26,stroke:#c8374f
+  style tailnet fill:transparent,stroke:#16808f,stroke-dasharray:5 4

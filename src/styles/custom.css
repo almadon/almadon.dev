@@ -1,0 +1,16 @@
+/* The repo docs are table-heavy, so give the text column a little more room. */
+:root {
+	--sl-content-width: 52rem;
+}
+
+/* Diagrams scale down to fit the column instead of forcing the page to scroll. */
+pre.mermaid {
+	display: flex;
+	justify-content: center;
+	background: transparent;
+}
+
+pre.mermaid svg {
+	max-width: 100%;
+	height: auto;
+}

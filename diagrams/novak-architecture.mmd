@@ -1,0 +1,43 @@
+flowchart TB
+  accTitle: Novak architecture
+  accDescr: Clients talk to a services layer made of a model router with an inference engine, and a gateway that knows who is asking. The gateway reaches memory, notes, tasks, the house and search over MCP, and asks the person's phone to confirm removals. The console reads status from the gateway and sends it change requests.
+
+  subgraph clients["Clients"]
+    webui["Open WebUI"]:::blue
+    ha["Home Assistant<br/>voice"]:::blue
+    agents["Coding agents<br/>Pi, Claude Code"]:::blue
+    konzol["Konzol<br/>the console"]:::purple
+  end
+
+  subgraph model["The model path"]
+    router["<b>Router</b> · LiteLLM<br/>persona and model roles"]:::green
+    engine["<b>Inference engine</b><br/>Ollama or oMLX"]:::green
+    router --> engine
+  end
+
+  gateway["<b>Gateway</b><br/>one MCP endpoint that knows who is asking<br/>each person gets only their own tools and credentials"]:::amber
+
+  webui --> router
+  ha --> router
+  agents --> gateway
+  konzol -- "reads status, asks for changes" --> gateway
+
+  subgraph tools["Over MCP, as the person asking"]
+    hindsight["Hindsight<br/>memory"]:::teal
+    outline["Outline<br/>notes"]:::teal
+    tududi["Tududi<br/>tasks"]:::teal
+    house["Home Assistant<br/>the house"]:::teal
+    search["Search<br/>and more"]:::teal
+  end
+
+  gateway --> tools
+  gateway -. "holds removals until approved" .-> phone["Your phone<br/>Approve or Deny, via Supernotify"]
+
+  style clients fill:transparent,stroke:#8795a5
+  style model fill:transparent,stroke:#1f8a4c
+  style tools fill:transparent,stroke:#16808f
+  classDef blue fill:#2f6fdb26,stroke:#2f6fdb
+  classDef purple fill:#7a45c926,stroke:#7a45c9
+  classDef green fill:#1f8a4c26,stroke:#1f8a4c
+  classDef amber fill:#c2741026,stroke:#c27410
+  classDef teal fill:#16808f26,stroke:#16808f

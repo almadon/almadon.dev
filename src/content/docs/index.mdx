@@ -1,0 +1,41 @@
+---
+title: almadon
+description: Documentation for almadon projects.
+template: splash
+editUrl: false
+hero:
+  tagline: Documentation for self-hosted infrastructure and the tools around it.
+  actions:
+    - text: Start with Consigliere
+      link: /consigliere/
+      icon: right-arrow
+    - text: GitHub
+      link: https://github.com/almadon
+      icon: external
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Projects
+
+<CardGrid>
+	<LinkCard
+		title="Consigliere"
+		href="/consigliere/"
+		description="A pull-based, serverless GitOps framework for a small-to-medium fleet of hosts."
+	/>
+	<LinkCard
+		title="Novak"
+		href="/novak/"
+		description="A private, extensible LLM environment."
+	/>
+	<LinkCard
+		title="conformIT"
+		href="/conformit/"
+		description="The engineering standard the other projects follow."
+	/>
+</CardGrid>
+
+Each project's pages come from the Markdown files in its own repository. To fix or improve a
+page, use its **Edit page** link, which opens the source file on GitHub.
