@@ -19,7 +19,7 @@ The lockfile pins every npm package, `.npmrc` makes a local install wait seven d
 
 - **Secret scanning and push protection are on**, as of 2026-12-01. They are a backstop, since nothing here holds a secret. GitHub's non-provider pattern scanning and validity checks are off.
 - **`repository_dispatch` is open to anyone with a token that can write here.** None exists. If one is created for a source repository, scope it to this repository only, as a fine-grained token with the least access that works.
-- **There is no branch protection on `main`.** A push deploys. The commit hook checks subjects only, and nothing requires a review or a passing check first.
+- **A merge to `main` deploys, and one person can do it alone.** `main` needs a pull request and a passing `build` check, administrators included, but no approving review. An administrator can still turn the protection off. The commit hook checks subjects only.
 - **A page's content is not sanitized.** See the first trust boundary above. A content security policy cannot be set as a header on GitHub Pages, and none is set in the page.
 - **The domain is not verified in the organization's Pages settings.** See [STATE.md](STATE.md).
 - **VERIFY:** whether the Mermaid integration's default security level blocks scripts in diagram text.

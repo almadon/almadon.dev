@@ -2,7 +2,7 @@
 
 **The documentation site for almadon projects: pages synced from each project's own repository, built with Astro and Starlight.**
 
-> **Status: in testing.** The site is live at [almadon.dev](https://almadon.dev). The sync has only run against the projects in `projects.toml`, and no scheduled rebuild has been seen to run yet (see [docs/STATE.md](docs/STATE.md)).
+> **Status: in testing.** The site is live at [almadon.dev](https://almadon.dev). The sync has only run against the projects in `projects.toml`, and the scheduled rebuild runs less often than its six-hour setting (see [docs/STATE.md](docs/STATE.md)).
 > This project comes with no warranty or guarantee of fitness for any purpose. Use it at your own risk.
 >
 > **LLM use.** Built and maintained with AI assistance (Claude Code). Design decisions and reviews are by a human; generated code is reviewed before it is merged. See [AGENTS.md](AGENTS.md).

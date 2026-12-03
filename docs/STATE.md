@@ -1,11 +1,12 @@
 # State
 
-What is true right now, including what does not work. This file has an expiry: delete it when it stops being edited, rather than let it become a misleading history. Last reviewed 2026-12-01.
+What is true right now, including what does not work. This file has an expiry: delete it when it stops being edited, rather than let it become a misleading history. Last reviewed 2026-12-03.
 
 ## Works
 
 - The site is live at [almadon.dev](https://almadon.dev) over HTTPS, with HTTPS enforced. It publishes 122 pages from four projects: Consigliere (with its fleet template nested inside it), Novak and conformIT.
-- A push to `main` and a manual run of the **Deploy** workflow both deploy. Both were run on 2026-12-01 and succeeded.
+- A push to `main` and a manual run of the **Deploy** workflow both deploy. Both were run on 2026-12-01 and succeeded. Scheduled runs on 2026-12-02 and 2026-12-03 succeeded too.
+- `main` is protected as of 2026-12-03: a change needs a pull request and a passing `build` check, administrators included, and force pushes and deletion are off. Read back from GitHub's API; no push has been tried against it.
 - A broken internal link or `#anchor` fails the build; this was tried on purpose with a broken anchor. A missing link target in a source doc fails the sync, which the tests cover but nothing has tried against a real source repo.
 - Every piece of text in the source docs appears on the rendered pages (a scripted comparison on 2026-12-01 found none missing), and the diagrams draw in light and dark mode.
 - `--local` previews a checkout on disk, including uncommitted edits.
@@ -13,9 +14,9 @@ What is true right now, including what does not work. This file has an expiry: d
 
 ## Known gaps
 
-- **No scheduled rebuild has been seen to run.** The workflow has a six-hour schedule, but the run list on 2026-12-01 showed only pushes and one manual run. Until one appears, treat a manual run as the way to bring in changes from the source repos. The cause is not known.
+- **The scheduled rebuild runs much less often than asked.** The workflow asks for every six hours, but the run list on 2026-12-03 showed two scheduled runs, about 28 hours apart. The cause is not known. For a change that should appear soon, run the workflow by hand.
 - **The domain is not verified in the organization's Pages settings.** The `TXT` record was not in DNS when last checked. The repository holds the custom domain, but verification is what stops someone else claiming it if Pages is ever turned off here.
-- **No branch protection or rulesets on `main`.** Nothing requires a pull request or a passing check before a change is deployed.
+- **Nobody else has to approve a change.** The pull request needs no approving review, because there is one maintainer.
 - **Two secret-scanning extras are off.** Vulnerability alerts, Dependabot security updates, secret scanning and push protection were turned on at the maintainer's request on 2026-12-01 and read back as enabled. GitHub's scanning for non-provider patterns and its validity checks are still off. Nothing has yet been caught or fixed by these, so they are untested here.
 - **Pull request 1 is open** (`actions/setup-node` 6 to 7, a major version). It waits out the two-week hold from decision 8.
 - **No audit workflow, and not all of conformIT's workflow templates.** The audit workflow needs a private reporting repository and a token. CodeQL, zizmor and dependency review from `templates/.github/workflows/` are not adopted.
