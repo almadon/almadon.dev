@@ -21,7 +21,7 @@ loaded into context.
 
 The documentation site at [almadon.dev](https://almadon.dev): Astro and Starlight, with pages synced from the projects listed in `projects.toml`. See [README.md](README.md).
 
-A push to `main` deploys the site. Treat every change as a deployment.
+A merge to `main` deploys the site. Treat every change as a deployment. `main` is protected, so work on a branch and open a pull request.
 
 - **`projects.toml` is where to start.** What is published, from which repo, and in what order. The comments at the top explain each key.
 - **`src/content/docs/<project>/`, `public/_repo/`, `src/generated/` and `.cache/` are generated and gitignored.** Change the sync (`scripts/`) or the source repo, never those files. The one hand-written page is `src/content/docs/index.mdx`.

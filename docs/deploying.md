@@ -11,6 +11,7 @@ These are repository and organization settings, so they are not in the files.
 3. Verify the domain in the organization's Pages settings, so nobody else can claim it. GitHub gives a `TXT` record named `_github-pages-challenge-almadon.almadon.dev`; keep it in DNS afterwards.
 4. At the DNS provider, point `almadon.dev` at GitHub Pages with four `A` records (and optionally the `AAAA` records) from [GitHub's custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site). Optionally add a `CNAME` from `www` to `almadon.github.io`.
 5. Turn on **Enforce HTTPS** once GitHub has issued the certificate. `.dev` only works over HTTPS in browsers, but other clients do not know that.
+6. Protect `main`: require a pull request (no approvals) and the `build` status check, include administrators, and leave force pushes and deletion off.
 
 ## Updating the site now
 
