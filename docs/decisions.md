@@ -45,3 +45,7 @@ Numbered, never reused. A reversed decision gets a new entry that supersedes the
 ## 11. Changes reach `main` through a pull request
 
 **2026-12-03.** **Chosen.** `main` requires a pull request and the `build` check, for administrators too, with no required approvals. Force pushes and deletion are off. **Why.** A change to `main` deploys, so it should have built first. **Cost.** A one-line doc fix now takes a branch and a pull request. A broken source repo fails `build`, which also blocks unrelated pull requests until it is fixed. **Rejected.** Requiring an approval: with one maintainer it could never be given on their own pull request. Leaving administrators exempt: the maintainer is the one who would skip it. Requiring branches to be up to date: more rebuilding for little gain here. **Revisit if** a second person works on the repo (then require a review), or if the rule blocks an urgent fix.
+
+## 12. No releases or version numbers
+
+**2026-12-05.** **Chosen.** The site cuts no releases and creates no tags. `CHANGELOG.md` is grouped by date. **Why.** conformIT makes releases optional where nobody installs by version, and this is a website: every merge to `main` deploys, and readers only ever get the current one. **Cost.** There is no named point to refer to or roll back to; a commit hash does that job. The `version` field in `package.json` means nothing. **Rejected.** Date-versioned releases: a step to remember that no reader would use. **Revisit if** someone else starts to reuse the sync script and needs to pin it.

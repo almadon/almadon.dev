@@ -1,8 +1,18 @@
 # Changelog
 
-What changed and why, including reverts. Dates are absolute. Each entry has a type of change, a linked commit and the reason, as in conformIT's [changelog standard](https://github.com/almadon/conformIT/blob/main/docs/changelog-and-versioning.md).
+What changed and why, including reverts. The site is not released or versioned: every merge to `main` deploys, so entries are grouped by date (decision 12). Dates are absolute. Each entry has a type of change, a linked commit and the reason, as in conformIT's [changelog standard](https://github.com/almadon/conformIT/blob/main/docs/changelog-and-versioning.md).
+
+## 2026-12-03
+
+*Added on 2026-12-05 from the commit and pull request record.*
+
+- **Changed**: Updated the `actions/setup-node` GitHub Action from 6.5.0 to 7.1.0 in the deploy workflow, a routine major update proposed by Dependabot and not a security fix. It was merged before the extra week that decision 8 asks for on a new major of an action. The deploy that followed succeeded. ([#1](https://github.com/almadon/almadon.dev/pull/1))
+
+- **Security**: `main` now requires a pull request and a passing `build` check, administrators included, so a change has to build before it can deploy. This is a hardening; there is no advisory and no version affected. ([#2](https://github.com/almadon/almadon.dev/pull/2), decision 11)
 
 ## 2026-12-01
+
+- **Security**: Turned on Dependabot security updates, secret scanning and push protection in the repository settings, at the maintainer's request, as a backstop. There is no advisory and no version affected. Added to this file on 2026-12-05 from the commit record. ([`23de139`](https://github.com/almadon/almadon.dev/commit/23de139))
 
 - **Docs**: Brought the repository up to the conformIT standard after its first audit failed six checks: an MIT licence, this changelog, the state, decision, architecture, security and credits documents, a README in the standard's order with a diagram, a project-specific `AGENTS.md`, the commit hooks, and `min-release-age=7` in `.npmrc`. Nothing about how the site is built or what it shows changed. ([`e146624`](https://github.com/almadon/almadon.dev/commit/e146624))
 
