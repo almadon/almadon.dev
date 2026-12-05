@@ -2,6 +2,10 @@
 
 What changed and why, including reverts. The site is not released or versioned: every merge to `main` deploys, so entries are grouped by date (decision 12). Dates are absolute. Each entry has a type of change, a linked commit and the reason, as in conformIT's [changelog standard](https://github.com/almadon/conformIT/blob/main/docs/changelog-and-versioning.md).
 
+## 2026-12-05
+
+- **Docs**: Added the changelog entries that were missing for the changes of 2026-12-01 and 2026-12-03, and recorded that the site has no releases or version numbers, since it deploys on merge. ([#3](https://github.com/almadon/almadon.dev/pull/3), decision 12)
+
 ## 2026-12-03
 
 *Added on 2026-12-05 from the commit and pull request record.*
