@@ -133,7 +133,8 @@ for (const { project, dir, docs, routes, kindOf } of sources) {
 				return `/_repo/${project.slug}/${encodeURI(path)}`;
 			},
 		});
-		const pageTitle = title || posix.basename(file, '.md');
+		// A README with no H1 (a banner image instead) is the project's front page: use the project's name.
+		const pageTitle = title || (file === homes.get(project.slug) ? project.label : posix.basename(file, '.md'));
 		const date = git(dir, 'log', '-1', '--format=%cI', '--', file).trim();
 		const frontmatter = [
 			'---',

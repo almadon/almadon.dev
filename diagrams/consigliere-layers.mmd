@@ -8,7 +8,7 @@ flowchart TB
     L2["<b>2 · Reconcile</b><br/>every host pulls and applies its own config on a timer<br/>sync both repos → check (changes nothing) → apply (skipped when nothing is new)"]:::green
     L3["<b>3 · Configure</b><br/>tags in the host table pick the roles<br/>host table → tag manifests → idempotent Ansible roles"]:::purple
     L4["<b>4 · Host</b><br/>baseline: users, SSH, sysctl, updates · firewall: ufw, tailnet-first<br/>Docker engine · Tailscale · sops · timers"]:::amber
-    L5["<b>5 · Platform services</b><br/>Edge: Traefik, Cert Warden<br/>Observe: otel, Loki, Victoria, Grafana<br/>Protect: Arkeep, restic, Wazuh<br/>Console: Cmdr, Muximux, Homarr<br/>Data: Garage S3, data disks<br/>Notify: Apprise, run reports"]:::teal
+    L5["<b>5 · Platform services</b><br/>Edge: Traefik, Cert Warden<br/>Observe: otel, Loki, Victoria, Grafana<br/>Protect: Arkeep, restic, Wazuh<br/>Console: Cmdr<br/>Data: Garage S3, data disks<br/>Notify: ntfy, run reports"]:::teal
     L6["<b>6 · Applications</b><br/>Compose stacks, owned by Arcane and not by Ansible<br/>your apps on any host · scheduled apt and Compose updates"]:::red
     L1 --> L2 --> L3 --> L4 --> L5 --> L6
   end
