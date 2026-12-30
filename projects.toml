@@ -24,7 +24,6 @@ label = "Consigliere"
 icon = "random"
 repo = "almadon/Consigliere"
 ref = "main"
-home = "docs/overview.md"
 include = [
   "README.md", "VISION.md", "CHANGELOG.md",
   "docs/*.md", "cli/README.md", "console/README.md",
@@ -34,7 +33,7 @@ exclude = ["**/vendor/**"]
 nav = [
   { pages = [{ path = "@home", label = "Overview" }] },
   { label = "Concepts", pages = [
-    "docs/architecture.md", "docs/ownership.md", "docs/security.md", "docs/platforms.md",
+    "docs/overview.md", "docs/architecture.md", "docs/ownership.md", "docs/security.md", "docs/platforms.md",
   ] },
   { label = "Guides", pages = [
     "docs/getting-started.md", "docs/proxmox-host.md", "docs/windows-host.md", "docs/coordination-server.md",
@@ -61,7 +60,7 @@ nav = [
 ]
 
 [project.diagrams]
-"docs/images/layers.svg" = { mermaid = "diagrams/consigliere-layers.mmd", sha256 = "60dc1d033729" }
+"docs/images/layers.svg" = { mermaid = "diagrams/consigliere-layers.mmd", sha256 = "c951073bb04f" }
 
 [[project]]
 slug = "consigliere/fleet-repo"

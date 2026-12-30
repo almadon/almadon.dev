@@ -2,6 +2,10 @@
 
 What changed and why, including reverts. The site is not released or versioned: every merge to `main` deploys, so entries are grouped by date (decision 12). Dates are absolute. Each entry has a type of change, a linked commit and the reason, as in conformIT's [changelog standard](https://github.com/almadon/conformIT/blob/main/docs/changelog-and-versioning.md).
 
+## 2026-12-29
+
+- **Changed**: Consigliere's front page on the site is now its README, as for the other projects, instead of `docs/overview.md`, so the site and GitHub no longer show two separately edited pages. A README with no H1 takes the project's name as its title. The layers diagram was brought back in line with `layers.svg`. ([#9](https://github.com/almadon/almadon.dev/pull/9))
+
 ## 2026-12-05
 
 - **Docs**: Added the changelog entries that were missing for the changes of 2026-12-01 and 2026-12-03, and recorded that the site has no releases or version numbers, since it deploys on merge. ([#3](https://github.com/almadon/almadon.dev/pull/3), decision 12)
